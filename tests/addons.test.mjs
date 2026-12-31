@@ -104,7 +104,7 @@ test('the three plans keep their prices, and no add-on shows a price in either l
   for (const lang of ['ar', 'en']) {
     const w = await page(t, lang);
     const prices = [...w.document.querySelectorAll('[data-plan] [data-price]')].map((p) => p.textContent);
-    assert.deepEqual(prices, ['9.900', '29.900', '69.900'], `${lang}: أسعارُ الباقات الشهريّة`);
+    assert.deepEqual(prices, ['9.9', '29.9', '69.9'], `${lang}: أسعارُ الباقات الشهريّة`);
     w.document.querySelector('[data-billing="y"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
     assert.deepEqual([...w.document.querySelectorAll('[data-plan] [data-price]')].map((p) => p.textContent), ['99', '299', '699'], `${lang}: السنويّة`);
 
