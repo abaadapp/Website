@@ -179,30 +179,28 @@ test('the mobile menu opens and a link closes it', async (t) => {
 test('yearly billing shows the yearly price and what it replaces', async (t) => {
   const w = await page(t), d = w.document;
   const basic = () => d.querySelector('[data-plan="0"]');
-  assert.equal(basic().querySelector('[data-price]').textContent, '9.9');
+  assert.equal(basic().querySelector('[data-price]').textContent, '9');
   click(w, '[data-billing="y"]');
   assert.equal(basic().querySelector('[data-price]').textContent, '99');
   assert.equal(basic().querySelector('[data-period]').textContent, 'ر.ع / سنويًا');
-  assert.match(basic().querySelector('[data-was]').textContent, /118\.8 /);
+  assert.match(basic().querySelector('[data-was]').textContent, /108 /);
   assert.equal(d.querySelector('[data-save]').style.opacity, '1');
   click(w, '[data-billing="m"]');
-  assert.equal(basic().querySelector('[data-price]').textContent, '9.9');
+  assert.equal(basic().querySelector('[data-price]').textContent, '9');
   assert.equal(basic().querySelector('[data-was]').textContent, '');
 });
 
 /**
- * ونصفُ السنة ستّةُ أشهرٍ بسعرها: لا «بدل» ولا «وفّر» معه — هما للسنويّ وحده.
- * والأسعارُ ستّةُ أضعاف الشهريّ تمامًا.
+ * ونصفُ السنة سعرٌ مستقلّ حدّده المالك: لا «بدل» ولا «وفّر» معه — هما للسنويّ وحده.
  */
-test('semi-annual billing shows six months at their price, in both languages, without a saving', async (t) => {
+test('semi-annual billing shows its own price, in both languages, without a saving', async (t) => {
   for (const [lang, period, label] of [['ar', 'ر.ع / نصف سنويًا', 'نصف سنوي'], ['en', 'OMR / 6 months', 'Semi-annual']]) {
     const w = await page(t, lang), d = w.document;
     assert.equal(d.querySelector('[data-billing="h"]').textContent, label);
     click(w, '[data-billing="h"]');
 
     const shown = [...d.querySelectorAll('[data-plan] [data-price]')].map((p) => p.textContent);
-    assert.deepEqual(shown, ['59.4', '179.4', '419.4'], lang);
-    assert.deepEqual(shown, ['9.9', '29.9', '69.9'].map((m) => (Number(m) * 6).toFixed(1)), 'ليس ستّةَ أشهرٍ بسعرها');
+    assert.deepEqual(shown, ['59', '179', '419'], lang);
     assert.equal(d.querySelector('[data-plan="0"] [data-period]').textContent, period);
     assert.deepEqual([...d.querySelectorAll('[data-plan] [data-was]')].map((x) => x.textContent), ['', '', '']);
     assert.equal(d.querySelector('[data-save]').style.opacity, '0');
@@ -212,7 +210,7 @@ test('semi-annual billing shows six months at their price, in both languages, wi
     click(w, '[data-billing="y"]');
     assert.equal(d.querySelector('[data-plan="0"] [data-price]').textContent, '99');
     click(w, '[data-billing="m"]');
-    assert.equal(d.querySelector('[data-plan="0"] [data-price]').textContent, '9.9');
+    assert.equal(d.querySelector('[data-plan="0"] [data-price]').textContent, '9');
   }
 });
 
@@ -388,8 +386,8 @@ test('the pricing section is wholly English on /en/, with the same numbers and p
   assert.match(en.getElementById('pricing').textContent, /Most popular/);
   assert.equal(en.querySelector('[data-billing="m"]').textContent, 'Monthly');
   assert.equal(en.querySelector('[data-billing="y"]').textContent, 'Yearly');
-  assert.deepEqual(prices(en), ['9.9', '29.9', '69.9']);
-  assert.deepEqual(prices(ar), ['9.9', '29.9', '69.9']);
+  assert.deepEqual(prices(en), ['9', '29', '69']);
+  assert.deepEqual(prices(ar), ['9', '29', '69']);
   assert.equal(en.querySelector('[data-plan="0"] [data-period]').textContent, 'OMR / month');
   assert.deepEqual(shape(en), shape(ar), 'تغيّر عددُ البنود بين اللغتين');
 
@@ -398,10 +396,10 @@ test('the pricing section is wholly English on /en/, with the same numbers and p
   click(w, '[data-billing="y"]');
   assert.doesNotMatch(d.getElementById('pricing').textContent, ARABIC);
   assert.deepEqual(prices(d), ['99', '299', '699']);
-  assert.deepEqual([...d.querySelectorAll('[data-was] s')].map((s) => s.textContent), ['118.8', '358.8', '838.8']);
+  assert.deepEqual([...d.querySelectorAll('[data-was] s')].map((s) => s.textContent), ['108', '348', '828']);
   assert.equal(d.querySelector('[data-plan="0"] [data-period]').textContent, 'OMR / year');
-  assert.equal(d.querySelector('[data-plan="0"] [data-was]').textContent, 'instead of 118.8 OMR');
-  assert.equal(d.querySelector('[data-save]').textContent, 'Save two months');
+  assert.equal(d.querySelector('[data-plan="0"] [data-was]').textContent, 'instead of 108 OMR');
+  assert.equal(d.querySelector('[data-save]').textContent, 'Save with yearly billing');
   click(w, '[data-billing="m"]');
   assert.equal(d.getElementById('pricing').textContent, en.getElementById('pricing').textContent, 'الشهريّ لم يعد كما كان');
 });

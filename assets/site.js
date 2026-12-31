@@ -251,7 +251,7 @@
    */
   var PRICING = {};
   PRICING.ar = {
-    cur: 'ر.ع', perMonth: 'شهريًا', perHalf: 'نصف سنويًا', perYear: 'سنويًا', popular: 'الأكثر طلبًا', save: 'وفّر قيمة شهرين', instead: 'بدل',
+    cur: 'ر.ع', perMonth: 'شهريًا', perHalf: 'نصف سنويًا', perYear: 'سنويًا', popular: 'الأكثر طلبًا', save: 'وفّر مع الاشتراك السنوي', instead: 'بدل',
     limitsH: 'حدود الاستخدام', waH: 'واتساب', excH: 'غير مشمول في هذه الباقة',
     addH: 'تخصيصات اختيارية', addTag: 'إضافة اختيارية', addCta: 'تواصل معنا للتفعيل',
     waNote: 'في الباقات التي تشمل واتساب: 100 رسالة مجانية شهريًا عبر رقم أبعاد.',
@@ -284,11 +284,11 @@
      * وما فوق عشرة فروع سعرٌ خاصّ (`more`).
      */
     plans: [
-      { name: 'الأساسية', tag: 'إدارة متجرك اليومية', desc: 'كل ما تحتاجه لتشغيل وإدارة متجرك يوميًا.', m: '9.9', h: '59.4', y: '99', was: '118.8',
+      { name: 'الأساسية', tag: 'إدارة متجرك اليومية', desc: 'كل ما تحتاجه لتشغيل وإدارة متجرك يوميًا.', m: '9', h: '59', y: '99', was: '108',
         limits: ['فرع واحد', 'حتى 3 مستخدمين نشطين مع المالك', 'حتى 500 منتج'], incH: 'التشغيل',
         inc: ['نقطة البيع والمبيعات والطلبات', 'إدارة المنتجات', 'إدارة المخزون', 'العملاء', 'الموردون والمشتريات', 'فواتير العملاء', 'المالية والمصروفات', 'الرواتب والموظفون', 'لوحة التجهيز', 'لوحة التحكم والملخصات', 'التقارير الأساسية'],
         exc: ['الموقع الإلكتروني', 'أدوات التسويق', 'برنامج الولاء', 'التقارير المتقدمة', 'الصلاحيات المخصصة', 'التطبيقات التكاملية', 'واتساب'] },
-      { name: 'الاحترافية', tag: 'إدارة + نمو', desc: 'شغّل متجرك وطوّر مبيعاتك بحضور رقمي وأدوات نمو متكاملة.', m: '29.9', h: '179.4', y: '299', was: '358.8', featured: true,
+      { name: 'الاحترافية', tag: 'إدارة + نمو', desc: 'شغّل متجرك وطوّر مبيعاتك بحضور رقمي وأدوات نمو متكاملة.', m: '29', h: '179', y: '299', was: '348', featured: true,
         limits: ['حتى 3 فروع', 'حتى 15 مستخدمًا نشطًا مع المالك', 'حتى 10,000 منتج'], incH: 'كل ما في الأساسية، ومعها',
         inc: [
           { t: 'الموقع الإلكتروني', d: 'موقعك الإلكتروني بتصميمه ومنتجاته وظهوره في البحث.' },
@@ -306,7 +306,7 @@
        * وأداءُ الفروع، والتقريرُ الأسبوعيّ، والتنبيهاتُ المركزيّة). كلُّ بندٍ هنا
        * شاشةٌ تعمل في النظام، ولا يُوعَد بإرسالٍ أسبوعيٍّ بالبريد أو واتساب.
        */
-      { name: 'المؤسسات', tag: 'إدارة متقدمة لجميع فروعك', desc: 'للشركات والمتاجر متعددة الفروع التي تحتاج إلى متابعة الأداء وإدارة المخزون والطلبات والموافقات من نظام واحد.', m: '69.9', h: '419.4', y: '699', was: '838.8',
+      { name: 'المؤسسات', tag: 'إدارة متقدمة لجميع فروعك', desc: 'للشركات والمتاجر متعددة الفروع التي تحتاج إلى متابعة الأداء وإدارة المخزون والطلبات والموافقات من نظام واحد.', m: '69', h: '419', y: '699', was: '828',
         limits: ['حتى 10 فروع', 'حتى 100 مستخدم نشط مع المالك', 'منتجات غير محدودة'], incH: 'كل ما في الاحترافية، بالإضافة إلى',
         more: 'أكثر من 10 فروع؟ تواصل معنا لسعر خاص',
         inc: [
@@ -338,7 +338,7 @@
       cta: 'تواصل معنا عبر واتساب' }
   };
   PRICING.en = {
-    cur: 'OMR', perMonth: 'month', perHalf: '6 months', perYear: 'year', popular: 'Most popular', save: 'Save two months', instead: 'instead of',
+    cur: 'OMR', perMonth: 'month', perHalf: '6 months', perYear: 'year', popular: 'Most popular', save: 'Save with yearly billing', instead: 'instead of',
     limitsH: 'Usage limits', waH: 'WhatsApp', excH: 'Not included in this plan',
     addH: 'Optional customizations', addTag: 'Optional add-on', addCta: 'Contact us to activate',
     waNote: 'On plans that include WhatsApp: 100 free messages a month through the ABAAD number.',
@@ -350,11 +350,11 @@
       { tag: 'Device bundle', name: 'Device Bundle 2', desc: 'iPad + stand + thermal printer + cash drawer', cta: 'Request a quote' }
     ],
     plans: [
-      { name: 'Basic', tag: 'Run your store day to day', desc: 'Everything you need to run and manage your store every day.', m: '9.9', h: '59.4', y: '99', was: '118.8',
+      { name: 'Basic', tag: 'Run your store day to day', desc: 'Everything you need to run and manage your store every day.', m: '9', h: '59', y: '99', was: '108',
         limits: ['1 branch', 'Up to 3 active users, including the owner', 'Up to 500 products'], incH: 'Operations',
         inc: ['Point of sale, sales and orders', 'Product management', 'Inventory management', 'Customers', 'Suppliers and purchasing', 'Customer invoices', 'Finance and expenses', 'Payroll and employees', 'Preparation board', 'Dashboard and summaries', 'Basic reports'],
         exc: ['Website', 'Marketing tools', 'Loyalty program', 'Advanced reports', 'Custom permissions', 'Integrations', 'WhatsApp'] },
-      { name: 'Professional', tag: 'Management + growth', desc: 'Run your store and grow your sales with a digital presence and integrated growth tools.', m: '29.9', h: '179.4', y: '299', was: '358.8', featured: true,
+      { name: 'Professional', tag: 'Management + growth', desc: 'Run your store and grow your sales with a digital presence and integrated growth tools.', m: '29', h: '179', y: '299', was: '348', featured: true,
         limits: ['Up to 3 branches', 'Up to 15 active users, including the owner', 'Up to 10,000 products'], incH: 'Everything in Basic, plus',
         inc: [
           { t: 'Website', d: 'Your website, with its own design, products and search visibility.' },
@@ -366,7 +366,7 @@
         ],
         wa: ['WhatsApp notifications through the ABAAD number', '100 free WhatsApp messages a month', 'Option to buy extra message credit'],
         add: [{ t: "Use your store's WhatsApp number", d: 'Connect your own business WhatsApp number instead of the ABAAD number — available as an optional add-on.' }] },
-      { name: 'Enterprise', tag: 'Advanced management for all your branches', desc: 'For multi-branch businesses that need to monitor performance and manage inventory, requests, and approvals from one system.', m: '69.9', h: '419.4', y: '699', was: '838.8',
+      { name: 'Enterprise', tag: 'Advanced management for all your branches', desc: 'For multi-branch businesses that need to monitor performance and manage inventory, requests, and approvals from one system.', m: '69', h: '419', y: '699', was: '828',
         limits: ['Up to 10 branches', 'Up to 100 active users, including the owner', 'Unlimited products'], incH: 'Everything in Professional, plus',
         more: 'More than 10 branches? Contact us for custom pricing',
         inc: [
@@ -529,7 +529,7 @@
   /*
    * والبطاقتان تحت العرض الجديد (`ADDON_OFFER`): الأساسيّةُ بلا نقطة البيع، وإضافاتُها
    * الخمس تحتها؛ والاحترافيّةُ تذكر نقطةَ البيع أوّلَ ما تضيفه. وما يبقى خارج الأساسيّة
-   * قدراتٌ من الباقة لا تُباع إضافة (`PlanFeatures`). والسعرُ هو هو — 9.9 و99.
+   * قدراتٌ من الباقة لا تُباع إضافة (`PlanFeatures`). والسعرُ هو هو — 9 و99.
    */
   PRICING.ar.offerPlans = [
     { inc: ['المبيعات والطلبات', 'إدارة المنتجات', 'إدارة المخزون', 'العملاء', 'الموردون والمشتريات', 'فواتير العملاء', 'المالية والمصروفات', 'الرواتب والموظفون', 'لوحة التجهيز', 'لوحة التحكم والملخصات', 'التقارير الأساسية'],
@@ -949,8 +949,8 @@
   /*
    * السعرُ ومدّتُه بحسب الزرّ: شهريّ (`m`)، أو نصف سنويّ (`h`)، أو سنويّ (`y`).
    *
-   * ونصفُ السنة ستّةُ أشهرٍ بسعرها بلا خصم، فلا «بدل» ولا «وفّر» معه — هما
-   * للسنويّ وحده، وهو الذي يوفّر قيمة شهرين.
+   * ونصفُ السنة سعرٌ مستقلّ حدّده المالك، فلا «بدل» ولا «وفّر» معه — هما
+   * للسنويّ وحده، و«بدل» فيه اثنا عشر شهرًا بالشهريّ.
    */
   function billPrice(p) { return S.billing === 'y' ? p.y : S.billing === 'h' ? p.h : p.m; }
   function billPeriod(pr) { return S.billing === 'y' ? pr.perYear : S.billing === 'h' ? pr.perHalf : pr.perMonth; }
