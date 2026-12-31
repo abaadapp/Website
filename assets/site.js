@@ -255,7 +255,7 @@
     limitsH: 'حدود الاستخدام', waH: 'واتساب', excH: 'غير مشمول في هذه الباقة',
     addH: 'تخصيصات اختيارية', addTag: 'إضافة اختيارية', addCta: 'تواصل معنا للتفعيل',
     waNote: 'في الباقات التي تشمل واتساب: 100 رسالة مجانية شهريًا عبر رقم أبعاد.',
-    waPack: '500 رسالة إضافية — 7.500 ر.ع',
+    waPack: '500 رسالة إضافية — 7.5 ر.ع',
     onRequest: 'حسب الطلب',
     /*
      * ما يُضاف إلى الباقة — خدمةٌ وباقتا أجهزة، تحت الأسعار كما في التصميم.
@@ -342,7 +342,7 @@
     limitsH: 'Usage limits', waH: 'WhatsApp', excH: 'Not included in this plan',
     addH: 'Optional customizations', addTag: 'Optional add-on', addCta: 'Contact us to activate',
     waNote: 'On plans that include WhatsApp: 100 free messages a month through the ABAAD number.',
-    waPack: '500 extra messages — 7.500 OMR',
+    waPack: '500 extra messages — 7.5 OMR',
     onRequest: 'On request',
     extras: [
       { tag: 'Service', name: 'Your own custom mobile app', desc: 'An app in your business name and brand.', price: '880', cta: 'Request the service' },
