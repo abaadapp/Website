@@ -64,9 +64,9 @@ test('the message follows the chosen billing — monthly, semi-annual and yearly
   const click = (sel) => d.querySelector(sel).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   const prices = () => [...d.querySelectorAll('[data-plan] [data-price]')].map((p) => p.textContent);
 
-  assert.deepEqual(prices(), ['9.900', '29.900', '69.900']);
+  assert.deepEqual(prices(), ['9.9', '29.9', '69.9']);
   click('[data-billing="h"]');
-  assert.deepEqual(prices(), ['59.400', '179.400', '419.400']);
+  assert.deepEqual(prices(), ['59.4', '179.4', '419.4']);
   assert.ok(textOf(cta(d, 1).getAttribute('href')).includes('المدة: نصف سنوي'));
   click('[data-billing="y"]');
   assert.deepEqual(prices(), ['99', '299', '699']);
