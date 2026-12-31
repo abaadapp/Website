@@ -183,7 +183,7 @@ test('yearly billing shows the yearly price and what it replaces', async (t) => 
   click(w, '[data-billing="y"]');
   assert.equal(basic().querySelector('[data-price]').textContent, '99');
   assert.equal(basic().querySelector('[data-period]').textContent, 'ر.ع / سنويًا');
-  assert.match(basic().querySelector('[data-was]').textContent, /118\.8 /);
+  assert.match(basic().querySelector('[data-was]').textContent, /108 /);
   assert.equal(d.querySelector('[data-save]').style.opacity, '1');
   click(w, '[data-billing="m"]');
   assert.equal(basic().querySelector('[data-price]').textContent, '9');
@@ -396,10 +396,10 @@ test('the pricing section is wholly English on /en/, with the same numbers and p
   click(w, '[data-billing="y"]');
   assert.doesNotMatch(d.getElementById('pricing').textContent, ARABIC);
   assert.deepEqual(prices(d), ['99', '299', '699']);
-  assert.deepEqual([...d.querySelectorAll('[data-was] s')].map((s) => s.textContent), ['118.8', '358.8', '838.8']);
+  assert.deepEqual([...d.querySelectorAll('[data-was] s')].map((s) => s.textContent), ['108', '348', '828']);
   assert.equal(d.querySelector('[data-plan="0"] [data-period]').textContent, 'OMR / year');
-  assert.equal(d.querySelector('[data-plan="0"] [data-was]').textContent, 'instead of 118.8 OMR');
-  assert.equal(d.querySelector('[data-save]').textContent, 'Save two months');
+  assert.equal(d.querySelector('[data-plan="0"] [data-was]').textContent, 'instead of 108 OMR');
+  assert.equal(d.querySelector('[data-save]').textContent, 'Save with yearly billing');
   click(w, '[data-billing="m"]');
   assert.equal(d.getElementById('pricing').textContent, en.getElementById('pricing').textContent, 'الشهريّ لم يعد كما كان');
 });
